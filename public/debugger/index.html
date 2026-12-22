@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; base-uri 'none'">
+<title>jqtrace · Pipeline debugger</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a href="/">jq Playground</a><strong><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 7h5c8 0 3 18 12 18h3M6 25h5c8 0 3-18 12-18h3"/><circle cx="6" cy="7" r="3"/><circle cx="6" cy="25" r="3"/><circle cx="26" cy="7" r="3"/><circle cx="26" cy="25" r="3"/></svg>jqtrace</strong>
+  <span class="subtitle">Pipeline debugger</span>
+  <span class="local">Runs locally</span>
+  <a href="https://github.com/davidnussio/jqtrace" target="_blank" rel="noopener">GitHub ↗</a>
+</div></header>
+<main class="wrap">
+<div class="tools">
+  <label for="example">Example</label>
+  <select id="example"><option>Boolean mismatch</option><option>Active users</option><option>Order totals</option><option>Missing field</option><option>Paid items · 7 steps</option><option>Order summary · 6 steps</option><option>Nested map</option><option>Nested mismatch</option></select>
+  <button id="reset">Reset</button>
+  <button class="primary" id="run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2v12l11-6z"/></svg>Run trace <kbd></kbd></button>
+</div>
+<div class="workspace">
+<div class="editors">
+  <section><div class="bar"><h2><b>ƒ</b> jq filter</h2></div>
+    <div class="editor"><pre id="filterPaint" aria-hidden="true"></pre><textarea id="filter" aria-label="jq filter" wrap="off" spellcheck="false" autocapitalize="off"></textarea></div>
+  </section>
+  <section class="json"><div class="bar"><h2><b>{ }</b> JSON input</h2><button id="format">Format</button><button id="toggle" aria-controls="jsonEditor"></button></div>
+    <div class="editor" id="jsonEditor"><pre id="inputPaint" aria-hidden="true"></pre><textarea id="input" aria-label="JSON input" wrap="off" spellcheck="false" autocapitalize="off"></textarea></div>
+  </section>
+</div>
+<div id="message" role="status"></div>
+<div id="trace" hidden>
+  <section><div class="bar"><h2><b>⑂</b> Pipeline</h2>
+    <span id="step" aria-live="polite"></span>
+    <button id="back" aria-label="Previous stage" title="Previous stage (←)">←</button>
+    <button id="next" aria-label="Next stage" title="Next stage (→)">→</button>
+  </div><div id="scope"></div><div id="pipeline"></div><div id="enter"></div></section>
+  <aside id="warning" hidden></aside>
+  <section>
+    <div class="bar"><h2><b>≡</b> Records</h2><span id="counts"></span></div>
+    <div id="path"></div>
+    <div id="detail"></div>
+    <div class="row labels"><span title="Input number">#</span><span>Input</span><span>Output</span></div>
+    <div id="rows"></div><div id="pages"></div>
+  </section>
+  <section><div class="bar"><h2><b>↳</b> <span id="outputTitle">Final output</span></h2><span id="total"></span><button id="copy">Copy</button></div>
+    <div id="results"></div>
+  </section>
+</div>
+</div>
+<footer><span>jqtrace · jaq / WebAssembly</span><span>← → &nbsp; Step through the pipeline</span></footer>
+</main>
+</body></html>

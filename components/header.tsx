@@ -9,9 +9,10 @@ import { GITHUB_URL, MARKETPLACE_URL } from "@/lib/site"
 
 const navigation = [
   { name: "Online Playground", href: "/playground" },
-  { name: "Features", href: "/#features" },
-  { name: "Documentation", href: "/#documentation" },
-  { name: "FAQ", href: "/#faq" },
+  { name: "Debugger", href: "/debugger" },
+  { name: "Features", href: "/vscode#features" },
+  { name: "Documentation", href: "/vscode#documentation" },
+  { name: "FAQ", href: "/vscode#faq" },
 ]
 
 export function Header() {

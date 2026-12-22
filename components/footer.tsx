@@ -5,9 +5,10 @@ const links = {
   product: [
     { name: "Online jq Playground", href: "/playground" },
     { name: "jq Examples", href: "/playground#jq-examples" },
-    { name: "Features", href: "/#features" },
-    { name: "Documentation", href: "/#documentation" },
-    { name: "FAQ", href: "/#faq" },
+    { name: "Debugger", href: "/debugger" },
+    { name: "Features", href: "/vscode#features" },
+    { name: "Documentation", href: "/vscode#documentation" },
+    { name: "FAQ", href: "/vscode#faq" },
   ],
   resources: [
     { name: "jq Manual", href: "https://jqlang.org/manual/", external: true },

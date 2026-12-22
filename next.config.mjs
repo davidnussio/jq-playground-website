@@ -5,8 +5,15 @@ const nextConfig = {
   },
   compress: true,
   poweredByHeader: false,
+  async redirects() {
+    return [{ source: '/debugger', destination: '/debugger/index.html', permanent: false }]
+  },
   async headers() {
     return [
+      {
+        source: '/debugger/:path*',
+        headers: [{ key: 'Cache-Control', value: 'no-cache' }],
+      },
       {
         source: '/(.*)',
         headers: [
@@ -33,7 +40,7 @@ const nextConfig = {
         ],
       },
       {
-        source: '/(.*)\\.(js|css|woff2|png|jpg|svg|ico)',
+        source: '/((?!debugger/).*)\\.(js|css|woff2|png|jpg|svg|ico)',
         headers: [
           {
             key: 'Cache-Control',

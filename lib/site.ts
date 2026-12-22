@@ -10,7 +10,7 @@ export const JQ_MANUAL_URL = "https://jqlang.org/manual/"
 // published in JSON-LD, so keep it in sync with the Marketplace: update these
 // numbers instead of rounding them up.
 export const EXTENSION_STATS = {
-  version: "5.0.8",
+  version: "6.0.0",
   installs: "33k+",
   ratingValue: "4.7",
   ratingCount: 16,
