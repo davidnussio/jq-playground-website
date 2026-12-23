@@ -9,6 +9,7 @@ export const GITHUB_URL = "https://github.com/davidnussio/vscode-jq-playground"
 export const LAZY_URL = "https://github.com/davidnussio/lazyjq"
 export const TRACE_URL = "https://github.com/davidnussio/jqtrace"
 export const JQ_MANUAL_URL = "https://jqlang.org/manual/"
+export const GOATCOUNTER_URL = "https://jq-playground.goatcounter.com/count"
 
 // VS Code Marketplace figures (extensionquery API, 2026-12-23). The rating is
 // published in JSON-LD, so keep it in sync with the Marketplace: update these
