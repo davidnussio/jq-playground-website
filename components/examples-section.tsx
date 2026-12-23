@@ -353,10 +353,11 @@ function CodeBlock({ children, className }: { children: string; className?: stri
   }
 
   return (
-    <div className={cn("group relative rounded-lg bg-[#1e1e1e] font-mono text-xs", className)}>
+    <div className={cn("group relative rounded-lg bg-background font-mono text-xs", className)}>
       <button
         onClick={handleCopy}
-        className="absolute right-2 top-2 rounded p-1 text-white/30 opacity-0 transition-opacity hover:text-white group-hover:opacity-100"
+        className="absolute right-2 top-2 rounded p-1 text-white/60 opacity-0 transition-opacity hover:text-white focus-visible:opacity-100 group-hover:opacity-100"
+        aria-label="Copy"
       >
         {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
       </button>
@@ -405,7 +406,7 @@ export function ExamplesSection() {
             ))}
           </div>
 
-          <div className="mt-8 grid gap-8 lg:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-3">
             {/* Example list */}
             <div className="space-y-2">
               <p className="mb-4 text-sm text-muted-foreground">{activeCategory.description}</p>
@@ -430,9 +431,9 @@ export function ExamplesSection() {
             </div>
 
             {/* Example detail */}
-            <div className="lg:col-span-2">
+            <div className="min-w-0 lg:col-span-2">
               <div className="rounded-xl border border-border bg-card p-6">
-                <div className="flex items-start justify-between">
+                <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <h3 className="text-xl font-bold">{activeExample.title}</h3>
                     <p className="mt-1 text-sm text-muted-foreground">{activeExample.description}</p>
@@ -465,7 +466,7 @@ export function ExamplesSection() {
                     <label className="mb-2 block text-xs font-medium uppercase tracking-wide text-muted-foreground">
                       Output
                     </label>
-                    <CodeBlock className="border-l-2 border-green-500/50">{activeExample.output}</CodeBlock>
+                    <CodeBlock className="border-l-2 border-accent/50">{activeExample.output}</CodeBlock>
                   </div>
                 </div>
 

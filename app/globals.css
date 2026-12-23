@@ -3,122 +3,35 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* 
-  Brand Colors:
-  - Dark Blue: #1C2A3A (primary)
-  - Ivory: #F4F1EC (background)
-  - Teal: #3EB5CC (accent)
-  
-  Typography:
-  - Montserrat: body text & buttons
-  - XB Niloofar: headlines (H1/H2) - using a fallback serif
-  - Space Grotesk: numerical data & code
-*/
-
 :root {
-  /* Ivory background */
-  --background: oklch(0.957 0.008 85);
-  --foreground: oklch(0.22 0.02 240);
-  
-  /* Dark blue primary */
-  --card: oklch(0.98 0.004 85);
-  --card-foreground: oklch(0.22 0.02 240);
-  
-  --popover: oklch(0.98 0.004 85);
-  --popover-foreground: oklch(0.22 0.02 240);
-  
-  /* Dark blue as primary */
-  --primary: oklch(0.25 0.035 240);
-  --primary-foreground: oklch(0.957 0.008 85);
-  
-  /* Subtle secondary */
-  --secondary: oklch(0.92 0.006 85);
-  --secondary-foreground: oklch(0.25 0.035 240);
-  
-  --muted: oklch(0.92 0.006 85);
-  --muted-foreground: oklch(0.45 0.02 240);
-  
-  /* Teal accent #3EB5CC */
-  --accent: oklch(0.72 0.11 200);
-  --accent-foreground: oklch(0.15 0.02 240);
-  
-  --destructive: oklch(0.55 0.20 25);
-  --destructive-foreground: oklch(0.98 0.004 85);
-  
-  --border: oklch(0.88 0.008 85);
-  --input: oklch(0.88 0.008 85);
-  --ring: oklch(0.72 0.11 200);
-  
-  --chart-1: oklch(0.72 0.11 200);
-  --chart-2: oklch(0.25 0.035 240);
-  --chart-3: oklch(0.55 0.10 200);
-  --chart-4: oklch(0.65 0.08 85);
-  --chart-5: oklch(0.60 0.09 200);
-  
-  --radius: 0.5rem;
-  
-  --sidebar: oklch(0.25 0.035 240);
-  --sidebar-foreground: oklch(0.957 0.008 85);
-  --sidebar-primary: oklch(0.72 0.11 200);
-  --sidebar-primary-foreground: oklch(0.15 0.02 240);
-  --sidebar-accent: oklch(0.30 0.03 240);
-  --sidebar-accent-foreground: oklch(0.957 0.008 85);
-  --sidebar-border: oklch(0.35 0.03 240);
-  --sidebar-ring: oklch(0.72 0.11 200);
-}
-
-.dark {
-  /* Dark blue background for dark mode */
-  --background: oklch(0.18 0.025 240);
-  --foreground: oklch(0.957 0.008 85);
-  
-  --card: oklch(0.22 0.025 240);
-  --card-foreground: oklch(0.957 0.008 85);
-  
-  --popover: oklch(0.22 0.025 240);
-  --popover-foreground: oklch(0.957 0.008 85);
-  
-  /* Ivory as primary in dark mode */
-  --primary: oklch(0.957 0.008 85);
-  --primary-foreground: oklch(0.22 0.025 240);
-  
-  --secondary: oklch(0.28 0.025 240);
-  --secondary-foreground: oklch(0.957 0.008 85);
-  
-  --muted: oklch(0.28 0.025 240);
-  --muted-foreground: oklch(0.70 0.01 85);
-  
-  /* Teal accent - brighter for dark mode */
-  --accent: oklch(0.75 0.12 200);
-  --accent-foreground: oklch(0.15 0.02 240);
-  
-  --destructive: oklch(0.55 0.20 25);
-  --destructive-foreground: oklch(0.98 0.004 85);
-  
-  --border: oklch(0.32 0.025 240);
-  --input: oklch(0.32 0.025 240);
-  --ring: oklch(0.75 0.12 200);
-  
-  --chart-1: oklch(0.75 0.12 200);
-  --chart-2: oklch(0.75 0.01 85);
-  --chart-3: oklch(0.60 0.10 200);
-  --chart-4: oklch(0.70 0.08 85);
-  --chart-5: oklch(0.65 0.09 200);
-  
-  --sidebar: oklch(0.15 0.02 240);
-  --sidebar-foreground: oklch(0.957 0.008 85);
-  --sidebar-primary: oklch(0.75 0.12 200);
-  --sidebar-primary-foreground: oklch(0.15 0.02 240);
-  --sidebar-accent: oklch(0.25 0.025 240);
-  --sidebar-accent-foreground: oklch(0.957 0.008 85);
-  --sidebar-border: oklch(0.28 0.025 240);
-  --sidebar-ring: oklch(0.75 0.12 200);
+  color-scheme: dark;
+  --background: #0b0f16;
+  --foreground: #f2f5fa;
+  --card: #141b26;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: #61e3bc;
+  --primary-foreground: #071b16;
+  --secondary: #1c2533;
+  --secondary-foreground: var(--foreground);
+  --muted: var(--secondary);
+  --muted-foreground: #a4b1c4;
+  --accent: var(--primary);
+  --accent-foreground: var(--primary-foreground);
+  --destructive: #ff958f;
+  --destructive-foreground: #180d10;
+  --border: #293243;
+  --input: #364154;
+  --ring: var(--primary);
+  --radius: 0.65rem;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 @theme inline {
-  --font-sans: 'Montserrat', 'Montserrat Fallback', sans-serif;
-  --font-mono: 'Space Grotesk', 'Space Grotesk Fallback', monospace;
-  --font-serif: 'Playfair Display', 'Georgia', serif;
+  --font-sans: system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-serif: system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -219,7 +132,7 @@ body {
   }
 }
 
-/* Monospace stack for editable code (the brand --font-mono is proportional) */
+
 @utility font-code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
 }

@@ -4,22 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; base-uri 'none'">
-<title>jqtrace · Pipeline debugger</title>
+<title>jqtrace · Visual jq debugger | jq Playground</title>
+<meta name="description" content="Step through a jq filter in your browser. See which records each pipe kept or dropped and follow a result back to its input.">
+<meta name="theme-color" content="#0b0f16">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="jq Playground">
+<meta property="og:url" content="https://jq.dambox.ch/debugger">
+<meta property="og:title" content="jqtrace · Visual jq debugger">
+<meta property="og:description" content="Which pipe dropped my record? Step through a jq filter and follow every result back to its input.">
+<meta property="og:image" content="https://jq.dambox.ch/debugger/opengraph-image">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon-light-32x32.png" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/icon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="/apple-icon.png">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="suite.css">
 <script type="module" src="app.mjs"></script>
 </head>
 <body>
-<header><div class="wrap bar">
-  <a href="/">jq Playground</a><strong><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 7h5c8 0 3 18 12 18h3M6 25h5c8 0 3-18 12-18h3"/><circle cx="6" cy="7" r="3"/><circle cx="6" cy="25" r="3"/><circle cx="26" cy="7" r="3"/><circle cx="26" cy="25" r="3"/></svg>jqtrace</strong>
-  <span class="subtitle">Pipeline debugger</span>
-  <span class="local">Runs locally</span>
-  <a href="https://github.com/davidnussio/jqtrace" target="_blank" rel="noopener">GitHub ↗</a>
-</div></header>
+<header class="suite"><nav aria-label="Suite">
+  <a class="brand" href="/"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 8h4c8 0 8 20 16 20h4M6 28h4c8 0 8-20 16-20h4" stroke="currentColor" stroke-width="3.5" fill="none"/><circle cx="5" cy="8" r="4"/><circle cx="5" cy="28" r="4"/><circle cx="31" cy="8" r="4"/><circle cx="31" cy="28" r="4"/></svg>jq Playground</a>
+  <div class="menu"><a href="/vscode">VS Code</a><a href="/debugger" aria-current="page">jqtrace</a><a href="/lazyjq">lazyjq</a><a href="/playground">Playground</a><a href="/vscode#documentation">Docs</a></div>
+  <a class="star" href="https://github.com/davidnussio/jqtrace"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.5 7 1-5 5 1 7-6-3.3-6 3.3 1-7-5-5 7-1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Star jqtrace</a>
+</nav></header>
 <main class="wrap">
 <div class="tools">
+  <h1>jqtrace</h1>
   <label for="example">Example</label>
   <select id="example"><option>Boolean mismatch</option><option>Active users</option><option>Order totals</option><option>Missing field</option><option>Paid items · 7 steps</option><option>Order summary · 6 steps</option><option>Nested map</option><option>Nested mismatch</option></select>
   <button id="reset">Reset</button>
+  <span class="local">Runs locally</span>
   <button class="primary" id="run"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2v12l11-6z"/></svg>Run trace <kbd></kbd></button>
 </div>
 <div class="workspace">
@@ -51,6 +65,6 @@
   </section>
 </div>
 </div>
-<footer><span>jqtrace · jaq / WebAssembly</span><span>← → &nbsp; Step through the pipeline</span></footer>
+<footer><span>jqtrace · jaq / WebAssembly · by <a href="https://dambox.ch">dambox</a></span><span>← → &nbsp; Step through the pipeline</span></footer>
 </main>
 </body></html>

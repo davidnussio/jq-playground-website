@@ -1,7 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react"
-import { Check, Loader2, Share2 } from "lucide-react"
+import { Check, ChevronDown, Loader2, Share2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { findJqExample, jqExampleCategories, type JqFlag } from "@/lib/jq-examples"
 import type { JqWorkerRequest, JqWorkerResponse } from "./jq.worker"
@@ -229,12 +229,12 @@ export function JqPlayground() {
   return (
     <div ref={editorRef} id="editor" className="scroll-mt-24 overflow-hidden rounded-xl border border-border bg-card shadow-sm">
       <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-b border-border px-4 py-3">
-        <label className="flex items-center gap-2 text-sm">
+        <label className="relative flex items-center gap-2 text-sm">
           <span className="sr-only">Load an example</span>
           <select
             value=""
             onChange={(e) => loadExample(e.target.value)}
-            className="h-9 max-w-[14rem] rounded-md border border-input bg-background px-2 text-sm"
+            className="h-9 max-w-[14rem] appearance-none rounded-md border border-input bg-background pl-3 pr-9 text-sm"
           >
             <option value="" disabled>
               Load an example…
@@ -249,6 +249,7 @@ export function JqPlayground() {
               </optgroup>
             ))}
           </select>
+          <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-3 size-4" />
         </label>
         <fieldset className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <legend className="sr-only">jq options</legend>

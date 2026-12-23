@@ -16,7 +16,7 @@ export function renderOgImage({ title, subtitle, footer, badge }: OgImageProps) 
     (
       <div
         style={{
-          background: 'linear-gradient(135deg, #1C2A3A 0%, #2a3f55 50%, #1C2A3A 100%)',
+          background: 'linear-gradient(135deg, #0b0f16 0%, #15342f 50%, #0b0f16 100%)',
           width: '100%',
           height: '100%',
           display: 'flex',
@@ -40,13 +40,13 @@ export function renderOgImage({ title, subtitle, footer, badge }: OgImageProps) 
               width: '80px',
               height: '80px',
               borderRadius: '16px',
-              background: '#F4F1EC',
+              background: '#61e3bc',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               fontSize: '36px',
               fontWeight: 'bold',
-              color: '#1C2A3A',
+              color: '#0b0f16',
             }}
           >
             jq
@@ -55,7 +55,7 @@ export function renderOgImage({ title, subtitle, footer, badge }: OgImageProps) 
             style={{
               fontSize: '48px',
               fontWeight: 'bold',
-              color: '#F4F1EC',
+              color: '#f2f5fa',
               letterSpacing: '-1px',
             }}
           >
@@ -65,7 +65,7 @@ export function renderOgImage({ title, subtitle, footer, badge }: OgImageProps) 
         <div
           style={{
             fontSize: '28px',
-            color: '#F4F1EC',
+            color: '#f2f5fa',
             opacity: 0.8,
             textAlign: 'center',
             maxWidth: '800px',
@@ -80,7 +80,7 @@ export function renderOgImage({ title, subtitle, footer, badge }: OgImageProps) 
             gap: '40px',
             marginTop: '40px',
             fontSize: '20px',
-            color: '#F4F1EC',
+            color: '#f2f5fa',
             opacity: 0.6,
           }}
         >
@@ -94,7 +94,7 @@ export function renderOgImage({ title, subtitle, footer, badge }: OgImageProps) 
             bottom: '30px',
             right: '40px',
             fontSize: '16px',
-            color: '#7A1E2D',
+            color: '#61e3bc',
             fontWeight: 'bold',
           }}
         >

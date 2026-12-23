@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Download, Play } from "lucide-react"
-import { Header } from "@/components/header"
-import { Footer } from "@/components/footer"
+import { Suite, Intro } from "@/components/suite"
+
 import { Button } from "@/components/ui/button"
 import { Faq, faqJsonLd, type FaqItem } from "@/components/faq"
 import { JqPlayground } from "@/components/playground/jq-playground"
@@ -58,7 +58,7 @@ const faqItems: FaqItem[] = [
     question: "Can I use jq with files, URLs or shell commands?",
     answer:
       "Not in the browser playground, which works on pasted JSON. The jq Playground extension for VS Code runs filters against workspace files, URLs and shell command output, and saves them in reusable .jqpg notebooks.",
-    link: { href: "/", label: "See the VS Code extension →" },
+    link: { href: "/vscode", label: "See the VS Code extension →" },
   },
   {
     question: "Why does my filter stop after a few seconds?",
@@ -119,7 +119,7 @@ function command(example: JqExample) {
 
 function ExampleCard({ example }: { example: JqExample }) {
   return (
-    <article id={example.id} className="scroll-mt-24 rounded-xl border border-border bg-card p-5">
+    <article id={example.id} className="min-w-0 scroll-mt-24 rounded-xl border border-border bg-card p-5">
       <div className="flex items-start justify-between gap-4">
         <h4 className="font-semibold">{example.title}</h4>
         <a
@@ -133,10 +133,10 @@ function ExampleCard({ example }: { example: JqExample }) {
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
         <InlineCode text={example.description} />
       </p>
-      <pre className="mt-4 overflow-x-auto rounded-md bg-primary px-3 py-2 font-code text-sm text-primary-foreground">
+      <pre className="mt-4 overflow-x-auto rounded-md bg-background px-3 py-2 font-code text-sm text-accent">
         {command(example)}
       </pre>
-      <dl className="mt-3 grid gap-3 text-xs sm:grid-cols-2">
+      <dl className="mt-3 grid grid-cols-1 gap-3 text-xs sm:grid-cols-2">
         <div className="min-w-0">
           <dt className="mb-1 font-semibold uppercase tracking-wide text-muted-foreground">Input</dt>
           <dd>
@@ -160,21 +160,13 @@ export default function PlaygroundPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <div className="flex min-h-screen flex-col">
-        <Header />
-        <main className="flex-1">
-          <section className="px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:px-8" aria-labelledby="playground-title">
-            <div className="mx-auto max-w-6xl">
-              <div className="mx-auto max-w-3xl text-center">
-                <h1 id="playground-title" className="font-serif text-4xl font-bold tracking-tight text-balance sm:text-5xl">
-                  jq Playground Online
-                </h1>
-                <p className="mt-5 text-lg leading-relaxed text-muted-foreground text-pretty">
-                  Test jq filters on your JSON instantly. This online jq playground runs the real jq {JQ_WASM_VERSION}{" "}
-                  compiled to WebAssembly, right in your browser: no sign-up, and your data never leaves your device.
-                </p>
-              </div>
-              <div className="mt-10">
+      <Suite page="playground">
+        <Intro label={`jq ${JQ_WASM_VERSION} · WebAssembly`} title={<>Run jq <em>in your browser.</em></>}>
+          <p>Paste JSON and edit the filter to see results as you type. Your data stays on this device.</p>
+        </Intro>
+        <section className="px-4 pb-16" aria-label="Online playground">
+          <div className="mx-auto max-w-6xl">
+            <div>
                 <JqPlayground />
               </div>
               <p className="mt-4 text-center text-sm text-muted-foreground">
@@ -191,18 +183,18 @@ export default function PlaygroundPage() {
             </div>
           </section>
 
-          <section className="border-y border-border bg-primary px-6 py-16 lg:px-8" aria-labelledby="vscode-cta-title">
+          <section className="border-y border-border bg-card px-6 py-16 lg:px-8" aria-labelledby="vscode-cta-title">
             <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 text-center">
-              <h2 id="vscode-cta-title" className="font-serif text-3xl font-bold tracking-tight text-primary-foreground text-balance">
+              <h2 id="vscode-cta-title" className="font-serif text-3xl font-bold tracking-tight text-foreground text-balance">
                 Use jq every day? Run it in VS Code
               </h2>
-              <p className="max-w-2xl text-lg leading-relaxed text-primary-foreground/80">
-                jq Playground for VS Code turns jq into a notebook: keep filters in .jqpg files, run them against
+              <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground">
+                Keep filters in .jqpg notebooks and run them against
                 workspace files, URLs and shell commands, with autocomplete and Copilot-powered explain and fix.{" "}
                 {EXTENSION_STATS.installs} installs, free and open source.
               </p>
               <div className="flex flex-col gap-3 sm:flex-row">
-                <Button size="lg" variant="secondary" asChild>
+                <Button size="lg" variant="default" asChild>
                   <a href={MARKETPLACE_URL} target="_blank" rel="noopener noreferrer" className="gap-2">
                     <Download className="h-4 w-4" />
                     Install the VS Code extension
@@ -212,15 +204,15 @@ export default function PlaygroundPage() {
                   size="lg"
                   variant="ghost"
                   asChild
-                  className="text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
+                  className="text-foreground hover:bg-secondary/10 hover:text-foreground"
                 >
-                  <Link href="/">Learn more about the extension</Link>
+                  <Link href="/vscode">Learn more about the extension</Link>
                 </Button>
               </div>
             </div>
           </section>
 
-          <section id="jq-examples" className="scroll-mt-20 px-4 py-24 sm:px-6 lg:px-8" aria-labelledby="jq-examples-title">
+          <section id="jq-examples" className="break-words scroll-mt-20 px-4 py-24 sm:px-6 lg:px-8" aria-labelledby="jq-examples-title">
             <div className="mx-auto max-w-6xl">
               <div className="mx-auto max-w-3xl text-center">
                 <h2 id="jq-examples-title" className="font-serif text-3xl font-bold tracking-tight text-balance sm:text-4xl">
@@ -248,7 +240,7 @@ export default function PlaygroundPage() {
                 <div key={category.id} id={category.id} className="mt-16 scroll-mt-24">
                   <h3 className="font-serif text-2xl font-bold">{category.title}</h3>
                   <p className="mt-1 text-muted-foreground">{category.description}</p>
-                  <div className="mt-6 grid gap-6 lg:grid-cols-2">
+                  <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
                     {category.examples.map((example) => (
                       <ExampleCard key={example.id} example={example} />
                     ))}
@@ -284,9 +276,7 @@ export default function PlaygroundPage() {
           </section>
 
           <Faq id="faq" title="jq playground FAQ" items={faqItems} />
-        </main>
-        <Footer />
-      </div>
+      </Suite>
     </>
   )
 }

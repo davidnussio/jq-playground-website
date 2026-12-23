@@ -1,35 +1,12 @@
 import type { Metadata, Viewport } from 'next'
-import { Montserrat, Space_Grotesk, Playfair_Display } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { SITE_NAME, SITE_URL } from '@/lib/site'
 import './globals.css'
 
-const montserrat = Montserrat({ 
-  subsets: ['latin'],
-  variable: '--font-sans',
-  display: 'swap',
-  preload: true,
-})
-
-const spaceGrotesk = Space_Grotesk({ 
-  subsets: ['latin'],
-  variable: '--font-mono',
-  display: 'swap',
-  preload: false,
-})
-
-const playfair = Playfair_Display({ 
-  subsets: ['latin'],
-  variable: '--font-serif',
-  display: 'swap',
-  preload: true,
-})
+import "./launch/overview.css"
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F4F1EC' },
-    { media: '(prefers-color-scheme: dark)', color: '#1C2A3A' },
-  ],
+  themeColor: "#0b0f16",
   width: 'device-width',
   initialScale: 1,
 }
@@ -96,7 +73,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${montserrat.variable} ${spaceGrotesk.variable} ${playfair.variable}`}>
+    <html lang="en">
       <body className="font-sans antialiased">
         {children}
         <Analytics />

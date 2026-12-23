@@ -1,0 +1,114 @@
+/* Site header around the jqtrace app. Mirrors .jq-launch in app/launch/overview.css.
+   Kept apart from style.css, which comes from the jqtrace repository. */
+.suite {
+  background: #0b0f16;
+}
+.suite nav,
+.suite .brand,
+.suite .menu,
+.suite .star {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.suite nav {
+  max-width: 1180px;
+  margin: auto;
+  justify-content: space-between;
+  padding: 20px 32px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.suite a {
+  margin: 0;
+  color: inherit;
+  text-decoration: none;
+}
+.suite a:hover,
+.suite .menu a[aria-current] {
+  color: var(--mint);
+}
+.suite .brand {
+  font-size: 20px;
+  letter-spacing: -0.75px;
+  font-weight: 700;
+}
+.suite .brand svg {
+  width: 33px;
+  height: 33px;
+  color: var(--mint);
+}
+.suite circle {
+  fill: currentColor;
+}
+.suite .menu {
+  gap: 34px;
+  color: #c2cbda;
+}
+.suite .star {
+  background: #161d28;
+  border: 1px solid #333e4f;
+  border-radius: 9px;
+  padding: 8px 15px;
+}
+.suite .star svg {
+  width: 16px;
+  height: 18px;
+  color: #ffbe75;
+}
+.tools h1 {
+  margin: 0 12px 0 0;
+  font-size: 22px;
+  letter-spacing: -0.75px;
+}
+.tools .local + #run {
+  margin-left: 12px;
+}
+@media (max-width: 950px) {
+  .suite .menu {
+    gap: 14px;
+  }
+}
+@media (max-width: 850px) {
+  .suite nav {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .suite .menu {
+    order: 3;
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px 12px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 620px) {
+  .suite nav {
+    padding: 14px;
+  }
+  .suite .brand {
+    font-size: 16px;
+    gap: 6px;
+  }
+  .suite .brand svg {
+    width: 26px;
+  }
+  .suite .star {
+    padding: 6px;
+    font-size: 12px;
+    gap: 6px;
+  }
+  .tools {
+    flex-wrap: wrap;
+  }
+  .tools h1 {
+    flex: 1 0 100%;
+  }
+  .tools .local + #run {
+    margin-left: auto;
+  }
+}
+footer a {
+  margin: 0;
+}

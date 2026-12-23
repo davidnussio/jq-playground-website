@@ -8,7 +8,7 @@ Costruito con [Next.js](https://nextjs.org) 16, [Tailwind CSS](https://tailwindc
 
 ```
 app/            → Layout e pagina principale (App Router)
-components/     → Sezioni del sito (Hero, Features, Documentation, ecc.)
+components/     → Suite (header, intro, footer) e sezioni delle pagine
 components/ui/  → Componenti shadcn/ui
 styles/         → CSS globali
 public/         → Asset statici (icone, placeholder)

@@ -11,8 +11,8 @@ import {
 
 const features = [
   {
-    name: "Filter Panel",
-    description: "A dedicated webview to pick JSON files, write filters with autocomplete, and see results side by side.",
+    name: "Visual debugger",
+    description: "Step into a nested map and see which records a filter kept or dropped.",
     icon: LayoutPanelLeft,
     highlight: true,
   },
@@ -59,7 +59,7 @@ export function Features() {
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-serif text-3xl font-bold tracking-tight sm:text-4xl">
-            Everything you need to use jq in VS Code
+            From raw JSON to a reusable notebook
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
             A comprehensive toolkit for working with jq in Visual Studio Code

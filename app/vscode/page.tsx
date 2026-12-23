@@ -1,18 +1,18 @@
 import type { Metadata } from "next"
-import { Header } from "@/components/header"
-import { Hero } from "@/components/hero"
+import { Suite, Intro, MarketplaceProof } from "@/components/suite"
+
 import { DemoPreview } from "@/components/demo-preview"
 import { Features } from "@/components/features"
 import { ExamplesSection } from "@/components/examples-section"
 import { Documentation } from "@/components/documentation"
 import { Installation } from "@/components/installation"
 import { Faq, faqJsonLd, type FaqItem } from "@/components/faq"
-import { Footer } from "@/components/footer"
+
 import { EXTENSION_STATS, GITHUB_URL, MARKETPLACE_URL, SITE_NAME, SITE_URL } from "@/lib/site"
 
 const TITLE = "VS Code jq Playground — jq Editor & JSON Notebook Extension"
 const DESCRIPTION =
-  "Free jq extension for VS Code: write and run jq filters in a notebook-style jq editor with live output, autocomplete and syntax highlighting. 33k+ installs."
+  "Free jq extension for VS Code: write and run jq filters in a notebook-style jq editor with live output, autocomplete and syntax highlighting. Available since 2017."
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -52,7 +52,7 @@ const faqItems: FaqItem[] = [
   },
   {
     question: "Is jq Playground for VS Code free?",
-    answer: `Yes. It is free and open source under the MIT license, with ${EXTENSION_STATS.installs} installs and a ${EXTENSION_STATS.ratingValue}/5 rating from ${EXTENSION_STATS.ratingCount} reviews on the VS Code Marketplace.`,
+    answer: `Yes. It is free and open source under the MIT license, with ${EXTENSION_STATS.installs} installs and a ${EXTENSION_STATS.ratingValue}/5 rating from ${EXTENSION_STATS.ratingCount} ratings on the VS Code Marketplace.`,
   },
   {
     question: "Does it work with GitHub Copilot?",
@@ -67,7 +67,7 @@ const jsonLd = {
     {
       "@type": "SoftwareApplication",
       "@id": `${SITE_URL}/#software`,
-      name: SITE_NAME,
+      name: "jq Playground for VS Code",
       alternateName: ["vscode-jq-playground", "jq Playground — JSON Filter Notebook"],
       applicationCategory: "DeveloperApplication",
       applicationSubCategory: "Visual Studio Code extension",
@@ -75,14 +75,14 @@ const jsonLd = {
       softwareRequirements: `Visual Studio Code ${EXTENSION_STATS.minVSCodeVersion} or later`,
       description:
         "VS Code extension for jq: write and run jq filters in notebook-style .jqpg files with live results, autocomplete, syntax highlighting and AI-assisted explain, fix and generate.",
-      url: SITE_URL,
+      url: SITE_URL+"/vscode",
       downloadUrl: MARKETPLACE_URL,
       installUrl: MARKETPLACE_URL,
-      softwareVersion: EXTENSION_STATS.version,
+      datePublished: "2017-10-20",
       license: "https://opensource.org/licenses/MIT",
       isAccessibleForFree: true,
-      image: `${SITE_URL}/opengraph-image`,
-      screenshot: "https://raw.githubusercontent.com/davidnussio/vscode-jq-playground/main/images/filter-panel.png",
+      image: `${SITE_URL}/vscode/opengraph-image`,
+
       sameAs: [MARKETPLACE_URL, GITHUB_URL],
       author: {
         "@type": "Person",
@@ -130,10 +130,19 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="flex min-h-screen flex-col">
-        <Header />
-        <main className="flex-1">
-          <Hero />
+      <Suite page="vscode">
+          <Intro label="jq Playground for VS Code" title={<>Your jq notebook <em>in VS Code.</em></>}>
+            <p>Keep filters next to their inputs. Run them on workspace files and follow a record through each step with jqtrace.</p>
+            <div className="actions">
+              <a className="primary" href={MARKETPLACE_URL}>Install for VS Code ↗</a>
+              <a className="secondary" href="#documentation">Read the docs ↓</a>
+            </div>
+            <MarketplaceProof/>
+          </Intro>
+          <nav className="jump" aria-label="VS Code guide">
+            <a href="#features">Features</a><a href="#examples">Examples</a>
+            <a href="#documentation">Documentation</a><a href="#faq">FAQ</a><a href="#install">Install</a>
+          </nav>
           <DemoPreview />
           <Features />
           <ExamplesSection />
@@ -145,9 +154,7 @@ export default function Home() {
             items={faqItems}
           />
           <Installation />
-        </main>
-        <Footer />
-      </div>
+      </Suite>
     </>
   )
 }

@@ -1,17 +1,19 @@
 export const SITE_URL = "https://jq.dambox.ch"
-export const SITE_NAME = "jq Playground for VS Code"
+export const SITE_NAME = "jq Playground"
 
 export const MARKETPLACE_URL =
   "https://marketplace.visualstudio.com/items?itemName=davidnussio.vscode-jq-playground"
 export const GITHUB_URL = "https://github.com/davidnussio/vscode-jq-playground"
+export const LAZY_URL = "https://github.com/davidnussio/lazyjq"
+export const TRACE_URL = "https://github.com/davidnussio/jqtrace"
 export const JQ_MANUAL_URL = "https://jqlang.org/manual/"
 
-// VS Code Marketplace figures (extensionquery API, 2026-10-10). The rating is
+// VS Code Marketplace figures (extensionquery API, 2026-12-23). The rating is
 // published in JSON-LD, so keep it in sync with the Marketplace: update these
 // numbers instead of rounding them up.
 export const EXTENSION_STATS = {
-  version: "6.0.0",
-  installs: "33k+",
+  since: 2017,
+  installs: "33,645",
   ratingValue: "4.7",
   ratingCount: 16,
   minVSCodeVersion: "1.100.0",

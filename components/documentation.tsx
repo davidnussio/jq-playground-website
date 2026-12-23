@@ -15,7 +15,7 @@ function CodeBlock({ children, language = "jq" }: { children: string; language?:
   }
 
   return (
-    <div className="group relative mt-3 rounded-lg bg-[#1e1e1e] font-mono text-sm">
+    <div className="group relative mt-3 rounded-lg bg-background font-mono text-sm">
       <div className="flex items-center justify-between border-b border-white/10 px-4 py-2">
         <span className="text-xs text-white/50">{language}</span>
         <button
@@ -75,83 +75,33 @@ function Table({ headers, rows }: { headers: string[]; rows: string[][] }) {
 const sections = [
   {
     id: "filter-panel",
-    title: "Filter Panel",
+    title: "Visual debugger",
     icon: LayoutPanelLeft,
     subsections: [
       {
         id: "filter-panel-overview",
-        title: "Overview",
+        title: "Follow a record",
         content: (
           <>
-            <div className="mb-4 rounded-lg border border-accent/30 bg-accent/5 p-4">
-              <p className="text-sm font-medium text-accent">
-                New in v5.0.6 — A dedicated webview panel to experiment with jq filters without leaving the editor.
-              </p>
-            </div>
             <p className="leading-relaxed text-muted-foreground">
-              Run <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">JQPG: Open Playground Panel</code> from the Command Palette, or click the <strong>jq Playground</strong> icon in the Activity Bar to open the filter panel.
+              Create a .jqpg file and paste this query. Click <strong>Debug</strong> above the filter to open jqtrace beside the notebook.
             </p>
-            <img
-              src="https://raw.githubusercontent.com/davidnussio/vscode-jq-playground/master/images/filter-panel.png"
-              alt="Filter panel screenshot showing the file picker, filter textarea, and output area"
-              width={3024}
-              height={1898}
-              loading="lazy"
-              decoding="async"
-              className="mt-6 h-auto w-full rounded-lg border border-border shadow-sm"
-            />
+            <CodeBlock>{`jq '.users[] | select(.active) | .name'
+{"users":[{"name":"Ada","active":true},{"name":"Lin","active":false}]}`}</CodeBlock>
+            <p className="mt-4 text-muted-foreground">Choose the second step. Lin drops out because the value of .active is false. Select Ada in the output and use the arrow keys to follow her back to the input.</p>
+            <a className="mt-4 inline-block text-accent" href="/debugger">Try jqtrace in the browser →</a>
           </>
         ),
       },
       {
         id: "filter-panel-pick-files",
-        title: "Pick Files",
-        content: (
-          <>
-            <p className="leading-relaxed text-muted-foreground">
-              Click <strong>📂 Pick File</strong> to select a JSON or JSONL file from open editors or the workspace. Up to 4 files can be loaded at once and displayed as selectable chips.
-            </p>
-            <p className="mt-3 text-sm text-muted-foreground">
-              Click any file chip to switch the active data source. The panel remembers your selection across sessions.
-            </p>
-          </>
-        ),
+        title: "Open JSON files",
+        content: <p className="leading-relaxed text-muted-foreground">Click the jq icon in the Activity Bar to open the panel. Choose a JSON file from the workspace or an open editor. Switch between files to run the same filter on different inputs.</p>,
       },
       {
         id: "filter-panel-write-run",
-        title: "Write & Run Filters",
-        content: (
-          <>
-            <p className="leading-relaxed text-muted-foreground">
-              Type your jq filter in the text area. The panel provides autocomplete for jq builtins with keyboard navigation.
-            </p>
-            <p className="mt-3 text-sm text-muted-foreground">
-              Press <Kbd>▶ Run</Kbd> or <Kbd>Cmd+Enter</Kbd> / <Kbd>Ctrl+Enter</Kbd> to execute. The output appears instantly below the filter area.
-            </p>
-          </>
-        ),
-      },
-      {
-        id: "filter-panel-state",
-        title: "Session Persistence",
-        content: (
-          <>
-            <p className="leading-relaxed text-muted-foreground">
-              The panel state — your filter text and selected files — persists across tab switches via <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">vscode.getState()</code>. You can switch to other tabs and come back without losing your work.
-            </p>
-          </>
-        ),
-      },
-      {
-        id: "filter-panel-errors",
-        title: "Error Feedback",
-        content: (
-          <>
-            <p className="leading-relaxed text-muted-foreground">
-              Execution errors are displayed inline in the output area so you can iterate quickly without switching panels.
-            </p>
-          </>
-        ),
+        title: "Run or trace",
+        content: <p className="leading-relaxed text-muted-foreground">Run the query to see its output. Choose Debug above a notebook query to inspect each step. For a nested pipeline, select the map stage and choose Step into map.</p>,
       },
     ],
   },
@@ -178,8 +128,8 @@ const sections = [
               VS Code Marketplace
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
-            <div className="mt-4 rounded-lg border border-blue-500/20 bg-blue-500/5 p-4">
-              <p className="text-sm text-blue-700 dark:text-blue-400">
+            <div className="mt-4 rounded-lg border border-accent/25 bg-accent/5 p-4">
+              <p className="text-sm text-foreground/90">
                 <strong>Dependency:</strong> The extension requires <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">jq-syntax-highlighting</code> which is installed automatically.
               </p>
             </div>
@@ -407,7 +357,7 @@ Lorem ipsum dolor sit amet`}</CodeBlock>
                 ["JQPG: Run query in editor", "Execute the current jq filter and open results in a new side editor as a JSON document"],
                 ["JQPG: Execute jq filter", "Opens an input box for a jq filter. Uses the active editor content (or selection) as input and creates a temporary playground"],
                 ["JQPG: Create playground from filter", "Asks for a filter, takes the active editor text (or selection), and creates a new .jqpg file in a side editor"],
-                ["JQPG: Open Playground Panel", "Open the interactive filter panel in a webview tab or the sidebar"],
+                ["JQPG: Debug Query", "Trace the current notebook query with jqtrace"],
               ]}
             />
           </>
@@ -450,9 +400,9 @@ Lorem ipsum dolor sit amet`}</CodeBlock>
         title: "AI Commands",
         content: (
           <>
-            <div className="mb-4 flex items-center gap-2 rounded-lg border border-purple-500/20 bg-purple-500/5 p-3">
-              <Sparkles className="h-4 w-4 text-purple-500" />
-              <span className="text-sm text-purple-700 dark:text-purple-400">Requires GitHub Copilot</span>
+            <div className="mb-4 flex items-center gap-2 rounded-lg border border-accent/25 bg-accent/5 p-3">
+              <Sparkles className="h-4 w-4 text-accent" />
+              <span className="text-sm text-foreground/90">Requires GitHub Copilot</span>
             </div>
             <Table
               headers={["Command", "Description"]}
@@ -501,15 +451,15 @@ Lorem ipsum dolor sit amet`}</CodeBlock>
             </p>
             <ul className="mt-4 space-y-2 text-sm">
               <li className="flex items-center gap-2">
-                <span className="flex items-center gap-1 rounded bg-muted px-2 py-1 font-mono text-xs"><Zap className="h-3 w-3 text-yellow-500" /> console</span>
+                <span className="flex items-center gap-1 rounded bg-muted px-2 py-1 font-mono text-xs"><Zap className="h-3 w-3 text-accent" /> console</span>
                 <span className="text-muted-foreground">— Execute and show in Output panel</span>
               </li>
               <li className="flex items-center gap-2">
-                <span className="flex items-center gap-1 rounded bg-muted px-2 py-1 font-mono text-xs"><Zap className="h-3 w-3 text-yellow-500" /> editor</span>
+                <span className="flex items-center gap-1 rounded bg-muted px-2 py-1 font-mono text-xs"><Zap className="h-3 w-3 text-accent" /> editor</span>
                 <span className="text-muted-foreground">— Execute and show in side editor</span>
               </li>
               <li className="flex items-center gap-2">
-                <span className="flex items-center gap-1 rounded bg-muted px-2 py-1 font-mono text-xs"><Sparkles className="h-3 w-3 text-purple-500" /> Explain</span>
+                <span className="flex items-center gap-1 rounded bg-muted px-2 py-1 font-mono text-xs"><Sparkles className="h-3 w-3 text-accent" /> Explain</span>
                 <span className="text-muted-foreground">— (requires GitHub Copilot) Explain the filter with AI</span>
               </li>
             </ul>
@@ -724,9 +674,9 @@ $ curl -s 'https://api.github.com/repos/stedolan/jq/commits?per_page=5'`}</CodeB
                 ["Checksum mismatch", "Downloaded binary does not match expected checksum", "Download cancelled with SHA256 detail"],
               ]}
             />
-            <div className="mt-4 flex items-center gap-2 rounded-lg border border-purple-500/20 bg-purple-500/5 p-3">
-              <Sparkles className="h-4 w-4 text-purple-500" />
-              <span className="text-sm text-purple-700 dark:text-purple-400">
+            <div className="mt-4 flex items-center gap-2 rounded-lg border border-accent/25 bg-accent/5 p-3">
+              <Sparkles className="h-4 w-4 text-accent" />
+              <span className="text-sm text-foreground/90">
                 When a filter fails and GitHub Copilot is installed, the error notification includes an <strong>&quot;Explain &amp; Fix&quot;</strong> button that opens a side editor with an explanation and corrected filter.
               </span>
             </div>
@@ -738,14 +688,14 @@ $ curl -s 'https://api.github.com/repos/stedolan/jq/commits?per_page=5'`}</CodeB
         title: "AI Features",
         content: (
           <>
-            <div className="mb-4 rounded-lg border border-purple-500/20 bg-purple-500/5 p-4">
-              <p className="text-sm text-purple-700 dark:text-purple-400">
+            <div className="mb-4 rounded-lg border border-accent/25 bg-accent/5 p-4">
+              <p className="text-sm text-foreground/90">
                 Requires <a href="https://marketplace.visualstudio.com/items?itemName=GitHub.copilot" className="underline">GitHub Copilot</a>. Can be disabled via <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">jqPlayground.ai.enabled</code>.
               </p>
             </div>
             <div className="space-y-6">
               <div>
-                <h5 className="flex items-center gap-2 font-medium"><Sparkles className="h-4 w-4 text-purple-500" /> Explain filter</h5>
+                <h5 className="flex items-center gap-2 font-medium"><Sparkles className="h-4 w-4 text-accent" /> Explain filter</h5>
                 <p className="mt-1 text-sm text-muted-foreground">
                   Click the <strong>Explain</strong> code lens above any <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">jq</code> line to get a step-by-step explanation of the filter: which builtins are used, what each step does, and why. The response is shown via streaming in a Markdown side editor.
                 </p>
@@ -757,13 +707,13 @@ $ curl -s 'https://api.github.com/repos/stedolan/jq/commits?per_page=5'`}</CodeB
                 </p>
               </div>
               <div>
-                <h5 className="flex items-center gap-2 font-medium"><Sparkles className="h-4 w-4 text-purple-500" /> Generate filter</h5>
+                <h5 className="flex items-center gap-2 font-medium"><Sparkles className="h-4 w-4 text-accent" /> Generate filter</h5>
                 <p className="mt-1 text-sm text-muted-foreground">
                   Run <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">JQPG: Generate filter with AI</code> from the Command Palette, describe what you want in natural language, and the extension generates a valid jq filter. If a JSON file is open in the editor, it is used as a sample for more precise generation.
                 </p>
               </div>
               <div>
-                <h5 className="flex items-center gap-2 font-medium"><Terminal className="h-4 w-4 text-blue-500" /> Chat participant @jq</h5>
+                <h5 className="flex items-center gap-2 font-medium"><Terminal className="h-4 w-4 text-accent" /> Chat participant @jq</h5>
                 <p className="mt-1 text-sm text-muted-foreground">
                   Type <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">@jq</code> in GitHub Copilot chat to ask questions about jq syntax, get help writing filters, or debug existing filters. The participant is context-aware: it automatically detects the filter and input sample from the active editor.
                 </p>
@@ -858,13 +808,33 @@ export function Documentation() {
             jq Playground documentation
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground text-pretty">
-            Everything you need to master jq Playground
+            Find a command, configure jq or choose an input source.
           </p>
         </div>
 
-        <div className="mx-auto mt-16 grid max-w-6xl gap-8 lg:grid-cols-4">
+        <div className="mx-auto mt-10 grid grid-cols-1 max-w-6xl gap-4 lg:gap-8 lg:grid-cols-4">
           {/* Sidebar navigation */}
-          <nav className="lg:col-span-1">
+          <label className="relative block min-w-0 lg:hidden">
+            <span className="sr-only">Documentation topic</span>
+            <select className="w-full appearance-none rounded-lg border border-input bg-card py-3 pl-4 pr-10"
+              value={activeSubsection.id}
+              onChange={(event) => {
+                for (const section of sections) {
+                  const topic = section.subsections.find(item => item.id === event.target.value)
+                  if (topic) {
+                    handleSectionClick(section)
+                    handleSubsectionClick(section, topic)
+                    break
+                  }
+                }
+              }}>
+              {sections.map(section => <optgroup key={section.id} label={section.title}>
+                {section.subsections.map(topic => <option key={topic.id} value={topic.id}>{topic.title}</option>)}
+              </optgroup>)}
+            </select>
+            <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2" aria-hidden="true"/>
+          </label>
+          <nav className="hidden lg:col-span-1 lg:block" aria-label="Documentation topics">
             <ul className="space-y-1">
               {sections.map((section) => (
                 <li key={section.id}>
@@ -884,7 +854,7 @@ export function Documentation() {
                       {section.title}
                     </button>
                     <button
-                      onClick={(e) => {
+                      aria-label={`Toggle ${section.title}`} aria-expanded={expandedSections.includes(section.id)} onClick={(e) => {
                         e.stopPropagation()
                         toggleSection(section.id)
                       }}
@@ -922,8 +892,8 @@ export function Documentation() {
           </nav>
 
           {/* Content area */}
-          <div className="lg:col-span-3">
-            <div className="rounded-xl border border-border bg-card p-8">
+          <div className="min-w-0 lg:col-span-3">
+            <div className="rounded-xl border border-border bg-card p-5 sm:p-8 [overflow-wrap:anywhere]">
               <div className="flex items-center gap-3">
                 <activeSection.icon className="h-6 w-6 text-accent" />
                 <h3 className="font-serif text-2xl font-bold">
