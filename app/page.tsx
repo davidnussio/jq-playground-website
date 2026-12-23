@@ -1,22 +1,35 @@
 import { Intro, Suite, MarketplaceProof } from "@/components/suite";
+import { PipelineReplay } from "@/components/pipeline-replay";
+import { JsonLd } from "@/components/json-ld";
+import { AUTHOR, SITE_NAME, SITE_URL, pageMetadata } from "@/lib/site";
 
-export const metadata = {
-  title: {
-    absolute: "jq Playground — jq tools for VS Code, the web and the terminal",
-  },
-  description:
-    "Write jq notebooks in VS Code, trace a filter with jqtrace or explore JSON in your terminal with lazyjq.",
-  alternates: { canonical: "/" },
+const TITLE = "jq Playground — jq tools for VS Code, the web and the terminal";
+const DESCRIPTION =
+  "Free jq tools: write jq notebooks in VS Code, debug a filter step by step with jqtrace, run jq online or explore JSON in your terminal with lazyjq.";
+
+export const metadata = pageMetadata("/", TITLE, DESCRIPTION);
+
+// The WebSite node must live on the home page: search engines read the site name from it
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  url: SITE_URL,
+  name: SITE_NAME,
+  description: DESCRIPTION,
+  inLanguage: "en",
+  author: AUTHOR,
 };
 
 export default function Home() {
   return (
     <Suite page="home">
+      <JsonLd data={jsonLd} />
       <Intro
         label="The jq Playground suite"
         title={
           <>
-            One filter. <em>Three ways to explore.</em>
+            One jq filter. <em>Three ways to explore.</em>
           </>
         }
       >
@@ -38,69 +51,7 @@ export default function Home() {
         <MarketplaceProof />
       </Intro>
       <div className="jq-launch">
-        <section className="console" aria-label="Interactive example">
-          <div className="toolbar">
-            <svg aria-hidden="true">
-              <use href="#paths" />
-            </svg>{" "}
-            jqtrace · Pipeline replay <small>Select a record to trace</small>
-          </div>
-          <div className="code">
-            <b>ƒ</b> .users[] <i>|</i> <strong>select</strong>(.active =={" "}
-            <u>true</u>) <i>|</i> .name
-          </div>
-          <fieldset>
-            <legend>Choose a record to follow</legend>
-            <div className="labels">
-              <span>01 &nbsp; .users[]</span>
-              <span>02 &nbsp; select</span>
-              <span>03 &nbsp; .name</span>
-            </div>
-            {[
-              { name: "Ada", active: true },
-              { name: "Lin", active: false },
-              { name: "Max", active: true },
-            ].map(({ name, active }, index) => (
-              <label key={name} className={active ? "record" : "record lost"}>
-                <input
-                  type="radio"
-                  name="record"
-                  defaultChecked={!active}
-                  aria-label={`Trace ${name}`}
-                />
-                <span className="source">
-                  <b>{index + 1}</b>
-                  <code>
-                    {"{"}
-                    <span>{'"name":'}</span>
-                    <strong>{JSON.stringify(name)}</strong>,{" "}
-                    <span>{'"active":'}</span>
-                    <u>{String(active)}</u>
-                    {"}"}
-                  </code>
-                </span>
-                <span className="wire" />
-                <span className="gate">{active ? "✓  true" : "×  false"}</span>
-                <span className="wire" />
-                <span className="result">
-                  {active ? JSON.stringify(name) : "Dropped"}
-                </span>
-              </label>
-            ))}
-            <div className="reason" role="status">
-              <span className="a">
-                Ada passes the filter. The first output is &quot;Ada&quot;.
-              </span>
-              <span className="b">
-                Lin stops at step 02. The filter expects true, but .active is
-                false.
-              </span>
-              <span className="c">
-                Max is input #3 and output #2. Lin was filtered out.
-              </span>
-            </div>
-          </fieldset>
-        </section>
+        <PipelineReplay />
         <section className="tools">
           <h2>Where do you work with JSON?</h2>
           <div>
@@ -111,7 +62,7 @@ export default function Home() {
               Save filters in .jqpg notebooks and trace them alongside your
               code.
             </a>
-            <a href="/debugger">
+            <a href="/jqtrace">
               <b>
                 jqtrace <span>↗</span>
               </b>

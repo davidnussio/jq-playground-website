@@ -11,10 +11,10 @@ import {
 
 const links = [
   ["/vscode", "VS Code"],
-  ["/debugger", "jqtrace"],
+  ["/jqtrace", "jqtrace"],
   ["/lazyjq", "lazyjq"],
   ["/playground", "Playground"],
-  ["/vscode#documentation", "Docs"],
+  ["/docs", "Docs"],
 ] as const;
 
 const resources = [
@@ -27,11 +27,11 @@ export function Suite({
   page,
   children,
 }: {
-  page?: "home" | "vscode" | "playground" | "lazyjq";
+  page?: "home" | "vscode" | "jqtrace" | "playground" | "lazyjq" | "docs";
   children: ReactNode;
 }) {
   const [name, repo] =
-    page === "vscode"
+    page === "vscode" || page === "docs"
       ? ["jq Playground", GITHUB_URL]
       : page === "lazyjq"
         ? ["lazyjq", LAZY_URL]

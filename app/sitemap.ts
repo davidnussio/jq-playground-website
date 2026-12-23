@@ -1,20 +1,18 @@
-import type { MetadataRoute } from 'next'
-import { SITE_URL } from '@/lib/site'
+import type { MetadataRoute } from "next"
+import { docsSections } from "@/components/docs-sections"
+import { SITE_URL } from "@/lib/site"
+
+const paths = [
+  "",
+  "/vscode",
+  "/jqtrace",
+  "/lazyjq",
+  "/playground",
+  "/debugger/index.html",
+  "/docs",
+  ...docsSections.map(({ id }) => `/docs/${id}`),
+]
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {url: `${SITE_URL}/lazyjq`, changeFrequency:"monthly", priority:0.9},
-    {url: `${SITE_URL}/vscode`, changeFrequency:'monthly',priority:0.9},
-    {url: `${SITE_URL}/debugger`, changeFrequency:'monthly',priority:0.9},
-    {
-      url: SITE_URL,
-      changeFrequency: 'monthly',
-      priority: 1,
-    },
-    {
-      url: `${SITE_URL}/playground`,
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-  ]
+  return paths.map((path) => ({ url: SITE_URL + path }))
 }

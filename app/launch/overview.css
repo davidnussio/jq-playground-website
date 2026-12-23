@@ -863,3 +863,17 @@ body:has(> .jq-launch) {
     color: var(--mint);
   }
 }
+.jq-launch .prose-steps {
+  & p + h2 {
+    margin-top: 52px;
+  }
+  & > p {
+    color: #b3bfd0;
+    max-width: 70ch;
+  }
+  & p code,
+  & dd code {
+    font: 0.9em var(--mono);
+    color: var(--mint);
+  }
+}

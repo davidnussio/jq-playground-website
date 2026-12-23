@@ -1,3 +1,5 @@
+import type { Metadata } from "next"
+
 export const SITE_URL = "https://jq.dambox.ch"
 export const SITE_NAME = "jq Playground"
 
@@ -21,3 +23,30 @@ export const EXTENSION_STATS = {
 
 // Version bundled by the jq-wasm package used on /playground
 export const JQ_WASM_VERSION = "1.8.2"
+
+export const AUTHOR = {
+  "@type": "Person",
+  name: "David Nussio",
+  url: "https://github.com/davidnussio",
+}
+
+export function pageMetadata(path: string, title: string, description: string): Metadata {
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: path },
+    openGraph: { type: "website", locale: "en_US", siteName: SITE_NAME, url: path, title, description },
+  }
+}
+
+export function breadcrumbs(...items: [name: string, path: string][]) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: [[SITE_NAME, ""] as [string, string], ...items].map(([name, path], i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name,
+      item: SITE_URL + path,
+    })),
+  }
+}

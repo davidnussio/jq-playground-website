@@ -1,14 +1,15 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { Suite, Intro, MarketplaceProof } from "@/components/suite"
 
 import { DemoPreview } from "@/components/demo-preview"
 import { Features } from "@/components/features"
 import { ExamplesSection } from "@/components/examples-section"
-import { Documentation } from "@/components/documentation"
+import { DocsLinks } from "@/components/docs-links"
 import { Installation } from "@/components/installation"
 import { Faq, faqJsonLd, type FaqItem } from "@/components/faq"
 
-import { EXTENSION_STATS, GITHUB_URL, MARKETPLACE_URL, SITE_NAME, SITE_URL } from "@/lib/site"
+import { breadcrumbs, EXTENSION_STATS, GITHUB_URL, MARKETPLACE_URL, SITE_NAME, SITE_URL } from "@/lib/site"
 
 const TITLE = "VS Code jq Playground — jq Editor & JSON Notebook Extension"
 const DESCRIPTION =
@@ -112,13 +113,7 @@ const jsonLd = {
         "Automatic jq binary detection and download",
       ],
     },
-    {
-      "@type": "WebSite",
-      "@id": `${SITE_URL}/#website`,
-      url: SITE_URL,
-      name: SITE_NAME,
-      inLanguage: "en",
-    },
+    breadcrumbs(["VS Code extension", "/vscode"]),
     faqJsonLd(faqItems),
   ],
 }
@@ -135,7 +130,7 @@ export default function Home() {
             <p>Keep filters next to their inputs. Run them on workspace files and follow a record through each step with jqtrace.</p>
             <div className="actions">
               <a className="primary" href={MARKETPLACE_URL}>Install for VS Code ↗</a>
-              <a className="secondary" href="#documentation">Read the docs ↓</a>
+              <Link className="secondary" href="/docs">Read the docs →</Link>
             </div>
             <MarketplaceProof/>
           </Intro>
@@ -146,7 +141,13 @@ export default function Home() {
           <DemoPreview />
           <Features />
           <ExamplesSection />
-          <Documentation />
+          <section id="documentation" className="bg-secondary/30 px-6 py-24 lg:px-8" aria-labelledby="documentation-title">
+            <div className="mx-auto max-w-5xl">
+              <h2 id="documentation-title" className="text-center text-3xl font-bold tracking-tight sm:text-4xl">jq Playground documentation</h2>
+              <p className="mb-10 mt-4 text-center text-lg text-muted-foreground">Find a command, configure jq or choose an input source.</p>
+              <DocsLinks />
+            </div>
+          </section>
           <Faq
             id="faq"
             title="jq in VS Code: FAQ"

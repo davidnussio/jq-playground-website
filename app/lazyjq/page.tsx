@@ -1,17 +1,42 @@
 import { Intro, Suite } from "@/components/suite";
 import { DemoPreview } from "@/components/demo-preview";
-import { LAZY_URL } from "@/lib/site";
+import { JsonLd } from "@/components/json-ld";
+import { AUTHOR, LAZY_URL, SITE_URL, breadcrumbs, pageMetadata } from "@/lib/site";
 
-export const metadata = {
-  title: "lazyjq — interactive JSON explorer for the terminal",
-  description:
-    "Explore JSON files and piped input with jq filters, path completion and live results in a keyboard-driven terminal UI.",
-  alternates: { canonical: "/lazyjq" },
+const DESCRIPTION =
+  "Explore JSON files and piped input with jq filters, path completion and live results in a keyboard-driven terminal UI.";
+
+export const metadata = pageMetadata(
+  "/lazyjq",
+  "lazyjq — interactive JSON explorer for the terminal",
+  DESCRIPTION,
+);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      name: "lazyjq",
+      description: DESCRIPTION,
+      url: SITE_URL + "/lazyjq",
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "macOS, Linux, Windows",
+      downloadUrl: LAZY_URL + "/releases/latest",
+      license: "https://opensource.org/licenses/MIT",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      sameAs: [LAZY_URL],
+      author: AUTHOR,
+    },
+    breadcrumbs(["lazyjq", "/lazyjq"]),
+  ],
 };
 
 export default function LazyPage() {
   return (
     <Suite page="lazyjq">
+      <JsonLd data={jsonLd} />
       <Intro
         label="lazyjq · Terminal"
         title={
@@ -82,7 +107,7 @@ export default function LazyPage() {
               Use jqtrace to follow the same record through each step in your
               browser.
             </p>
-            <a href="/debugger">Open jqtrace →</a>
+            <a href="/jqtrace">Meet jqtrace →</a>
           </div>
           <div>
             <h2>Save your filters.</h2>

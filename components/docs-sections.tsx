@@ -1,36 +1,15 @@
-"use client"
+import type { ReactNode } from "react"
+import { ExternalLink, Sparkles, Zap, Terminal, FileJson, Command as CommandIcon, Keyboard, Settings, AlertCircle, LayoutPanelLeft, type LucideIcon } from "lucide-react"
+import { CodeBlock } from "@/components/code-block"
 
-import { useState } from "react"
-import { cn } from "@/lib/utils"
-import { ChevronRight, ChevronDown, Copy, Check, ExternalLink, Sparkles, Zap, Terminal, FileJson, Command as CommandIcon, Keyboard, Settings, AlertCircle, LayoutPanelLeft } from "lucide-react"
-
-// Code block component with copy functionality
-function CodeBlock({ children, language = "jq" }: { children: string; language?: string }) {
-  const [copied, setCopied] = useState(false)
-
-  const handleCopy = () => {
-    navigator.clipboard.writeText(children)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
-  }
-
-  return (
-    <div className="group relative mt-3 rounded-lg bg-background font-mono text-sm">
-      <div className="flex items-center justify-between border-b border-white/10 px-4 py-2">
-        <span className="text-xs text-white/50">{language}</span>
-        <button
-          onClick={handleCopy}
-          className="flex items-center gap-1.5 text-xs text-white/50 transition-colors hover:text-white"
-        >
-          {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-          {copied ? "Copied" : "Copy"}
-        </button>
-      </div>
-      <pre className="overflow-x-auto p-4 text-white/90">
-        <code>{children}</code>
-      </pre>
-    </div>
-  )
+export interface DocsSection {
+  id: string
+  title: string
+  // Page title and description for search results
+  heading: string
+  description: string
+  icon: LucideIcon
+  subsections: { id: string; title: string; content: ReactNode }[]
 }
 
 // Keyboard shortcut display
@@ -45,7 +24,7 @@ function Kbd({ children }: { children: React.ReactNode }) {
 // Table component
 function Table({ headers, rows }: { headers: string[]; rows: string[][] }) {
   return (
-    <div className="mt-4 overflow-x-auto rounded-lg border border-border">
+    <div className="mt-4 overflow-x-auto rounded-lg border border-border [overflow-wrap:break-word]">
       <table className="w-full text-sm">
         <thead className="bg-muted/50">
           <tr>
@@ -72,10 +51,13 @@ function Table({ headers, rows }: { headers: string[]; rows: string[][] }) {
   )
 }
 
-const sections = [
+// Each section is a page at /docs/<id>
+export const docsSections: DocsSection[] = [
   {
-    id: "filter-panel",
+    id: "visual-debugger",
     title: "Visual debugger",
+    heading: "Debug jq filters in VS Code",
+    description: "Trace a jq filter in VS Code with jqtrace: see which records each step keeps or drops and follow a result back to its input.",
     icon: LayoutPanelLeft,
     subsections: [
       {
@@ -108,6 +90,8 @@ const sections = [
   {
     id: "getting-started",
     title: "Getting Started",
+    heading: "Get started with jq in VS Code",
+    description: "Install the jq Playground extension, let it find or download the jq binary, and run your first jq filter in a .jqpg notebook.",
     icon: Zap,
     subsections: [
       {
@@ -146,13 +130,13 @@ const sections = [
             </p>
             <div className="mt-6 space-y-4">
               <div className="rounded-lg border border-border bg-card p-4">
-                <h5 className="font-medium">1. Auto-detection</h5>
+                <h3 className="font-medium">1. Auto-detection</h3>
                 <p className="mt-1 text-sm text-muted-foreground">
                   The extension runs <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">which jq</code> to find the binary in your system PATH.
                 </p>
               </div>
               <div className="rounded-lg border border-border bg-card p-4">
-                <h5 className="font-medium">2. If found</h5>
+                <h3 className="font-medium">2. If found</h3>
                 <p className="mt-1 text-sm text-muted-foreground">
                   Shows a notification with three options:
                 </p>
@@ -163,14 +147,14 @@ const sections = [
                 </ul>
               </div>
               <div className="rounded-lg border border-border bg-card p-4">
-                <h5 className="font-medium">3. Automatic download</h5>
+                <h3 className="font-medium">3. Automatic download</h3>
                 <p className="mt-1 text-sm text-muted-foreground">
                   The binary is downloaded from GitHub Releases with SHA256 checksum verification. Supported platforms: macOS (amd64, arm64), Linux (amd64, arm64), Windows (amd64).
                 </p>
               </div>
             </div>
             <div className="mt-6">
-              <h5 className="font-medium">Manual commands available anytime:</h5>
+              <h3 className="font-medium">Manual commands available anytime:</h3>
               <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
                 <li>• <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">JQPG: Configure jq path</code> — Open settings to configure manually</li>
                 <li>• <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">JQPG: Download jq binary</code> — Force download for current platform</li>
@@ -216,6 +200,8 @@ const sections = [
   {
     id: "input-sources",
     title: "Input Sources",
+    heading: "jq input sources: files, URLs and shell commands",
+    description: "Run jq in VS Code on inline JSON, local files, open documents, URLs or the output of a shell command, with an example for each.",
     icon: FileJson,
     subsections: [
       {
@@ -340,6 +326,8 @@ Lorem ipsum dolor sit amet`}</CodeBlock>
   {
     id: "commands",
     title: "Commands",
+    heading: "jq commands in VS Code",
+    description: "Every JQPG command in the VS Code Command Palette: run, debug, explain and generate jq filters, or open the jq manual.",
     icon: CommandIcon,
     subsections: [
       {
@@ -419,6 +407,8 @@ Lorem ipsum dolor sit amet`}</CodeBlock>
   {
     id: "keyboard-shortcuts",
     title: "Keyboard Shortcuts",
+    heading: "Keyboard shortcuts for running jq",
+    description: "Run a jq filter in VS Code with Ctrl+Enter or Shift+Enter, or use the code lens buttons above each filter.",
     icon: Keyboard,
     subsections: [
       {
@@ -474,6 +464,8 @@ Lorem ipsum dolor sit amet`}</CodeBlock>
   {
     id: "advanced",
     title: "Advanced Usage",
+    heading: "Advanced jq in VS Code",
+    description: "Variables, output redirects, multiline filters, jq options such as --arg and --slurp, tasks.json inputs, errors and AI features.",
     icon: Settings,
     subsections: [
       {
@@ -601,7 +593,7 @@ $ curl -s 'https://api.github.com/repos/stedolan/jq/commits?per_page=5'`}</CodeB
   ]
 }`}</CodeBlock>
             <div className="mt-4">
-              <h5 className="font-medium">Parameters:</h5>
+              <h3 className="font-medium">Parameters:</h3>
               <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
                 <li>• <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">filter</code> — The jq filter to execute (default: <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">.</code>)</li>
                 <li>• <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">input</code> — Path to a file (relative to workspace root) or inline JSON. If omitted, uses active editor content</li>
@@ -620,13 +612,13 @@ $ curl -s 'https://api.github.com/repos/stedolan/jq/commits?per_page=5'`}</CodeB
             </p>
             <ul className="mt-4 space-y-3">
               <li className="rounded-lg border border-border bg-card p-4">
-                <h5 className="font-medium">jq builtins</h5>
+                <h3 className="font-medium">jq builtins</h3>
                 <p className="mt-1 text-sm text-muted-foreground">
                   All jq builtins with documentation and examples. Appear as <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">Function</code> completion items.
                 </p>
               </li>
               <li className="rounded-lg border border-border bg-card p-4">
-                <h5 className="font-medium">Workspace files</h5>
+                <h3 className="font-medium">Workspace files</h3>
                 <p className="mt-1 text-sm text-muted-foreground">
                   JSON and plaintext documents open in the workspace. Appear as <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">File</code> completion items and insert the complete file path.
                 </p>
@@ -695,25 +687,25 @@ $ curl -s 'https://api.github.com/repos/stedolan/jq/commits?per_page=5'`}</CodeB
             </div>
             <div className="space-y-6">
               <div>
-                <h5 className="flex items-center gap-2 font-medium"><Sparkles className="h-4 w-4 text-accent" /> Explain filter</h5>
+                <h3 className="flex items-center gap-2 font-medium"><Sparkles className="h-4 w-4 text-accent" /> Explain filter</h3>
                 <p className="mt-1 text-sm text-muted-foreground">
                   Click the <strong>Explain</strong> code lens above any <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">jq</code> line to get a step-by-step explanation of the filter: which builtins are used, what each step does, and why. The response is shown via streaming in a Markdown side editor.
                 </p>
               </div>
               <div>
-                <h5 className="flex items-center gap-2 font-medium"><AlertCircle className="h-4 w-4 text-red-500" /> Fix errors with AI</h5>
+                <h3 className="flex items-center gap-2 font-medium"><AlertCircle className="h-4 w-4 text-red-500" /> Fix errors with AI</h3>
                 <p className="mt-1 text-sm text-muted-foreground">
                   When a jq filter fails, the extension shows the error and offers an <strong>&quot;Explain &amp; Fix&quot;</strong> button. Clicking it opens a side panel with an explanation and the corrected filter.
                 </p>
               </div>
               <div>
-                <h5 className="flex items-center gap-2 font-medium"><Sparkles className="h-4 w-4 text-accent" /> Generate filter</h5>
+                <h3 className="flex items-center gap-2 font-medium"><Sparkles className="h-4 w-4 text-accent" /> Generate filter</h3>
                 <p className="mt-1 text-sm text-muted-foreground">
                   Run <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">JQPG: Generate filter with AI</code> from the Command Palette, describe what you want in natural language, and the extension generates a valid jq filter. If a JSON file is open in the editor, it is used as a sample for more precise generation.
                 </p>
               </div>
               <div>
-                <h5 className="flex items-center gap-2 font-medium"><Terminal className="h-4 w-4 text-accent" /> Chat participant @jq</h5>
+                <h3 className="flex items-center gap-2 font-medium"><Terminal className="h-4 w-4 text-accent" /> Chat participant @jq</h3>
                 <p className="mt-1 text-sm text-muted-foreground">
                   Type <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">@jq</code> in GitHub Copilot chat to ask questions about jq syntax, get help writing filters, or debug existing filters. The participant is context-aware: it automatically detects the filter and input sample from the active editor.
                 </p>
@@ -727,6 +719,8 @@ $ curl -s 'https://api.github.com/repos/stedolan/jq/commits?per_page=5'`}</CodeB
   {
     id: "configuration",
     title: "Configuration",
+    heading: "Configure jq in VS Code",
+    description: "All jqPlayground settings for VS Code, including the jq binary path and AI features, plus where filter results can be sent.",
     icon: Settings,
     subsections: [
       {
@@ -773,140 +767,3 @@ $ curl -s 'https://api.github.com/repos/stedolan/jq/commits?per_page=5'`}</CodeB
     ],
   },
 ]
-
-export function Documentation() {
-  const [activeSection, setActiveSection] = useState(sections[0])
-  const [activeSubsection, setActiveSubsection] = useState(sections[0].subsections[0])
-  const [expandedSections, setExpandedSections] = useState<string[]>([sections[0].id])
-
-  const toggleSection = (sectionId: string) => {
-    setExpandedSections((prev) =>
-      prev.includes(sectionId)
-        ? prev.filter((id) => id !== sectionId)
-        : [...prev, sectionId]
-    )
-  }
-
-  const handleSectionClick = (section: typeof sections[0]) => {
-    setActiveSection(section)
-    setActiveSubsection(section.subsections[0])
-    if (!expandedSections.includes(section.id)) {
-      setExpandedSections((prev) => [...prev, section.id])
-    }
-  }
-
-  const handleSubsectionClick = (section: typeof sections[0], subsection: typeof sections[0]["subsections"][0]) => {
-    setActiveSection(section)
-    setActiveSubsection(subsection)
-  }
-
-  return (
-    <section id="documentation" className="bg-secondary/30 px-6 py-24 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-serif text-3xl font-bold tracking-tight text-balance sm:text-4xl">
-            jq Playground documentation
-          </h2>
-          <p className="mt-4 text-lg leading-relaxed text-muted-foreground text-pretty">
-            Find a command, configure jq or choose an input source.
-          </p>
-        </div>
-
-        <div className="mx-auto mt-10 grid grid-cols-1 max-w-6xl gap-4 lg:gap-8 lg:grid-cols-4">
-          {/* Sidebar navigation */}
-          <label className="relative block min-w-0 lg:hidden">
-            <span className="sr-only">Documentation topic</span>
-            <select className="w-full appearance-none rounded-lg border border-input bg-card py-3 pl-4 pr-10"
-              value={activeSubsection.id}
-              onChange={(event) => {
-                for (const section of sections) {
-                  const topic = section.subsections.find(item => item.id === event.target.value)
-                  if (topic) {
-                    handleSectionClick(section)
-                    handleSubsectionClick(section, topic)
-                    break
-                  }
-                }
-              }}>
-              {sections.map(section => <optgroup key={section.id} label={section.title}>
-                {section.subsections.map(topic => <option key={topic.id} value={topic.id}>{topic.title}</option>)}
-              </optgroup>)}
-            </select>
-            <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2" aria-hidden="true"/>
-          </label>
-          <nav className="hidden lg:col-span-1 lg:block" aria-label="Documentation topics">
-            <ul className="space-y-1">
-              {sections.map((section) => (
-                <li key={section.id}>
-                  <div
-                    className={cn(
-                      "flex w-full items-center justify-between rounded-lg px-4 py-2.5 text-left text-sm font-medium transition-colors",
-                      activeSection.id === section.id
-                        ? "bg-primary text-primary-foreground"
-                        : "text-muted-foreground hover:bg-secondary hover:text-foreground"
-                    )}
-                  >
-                    <button 
-                      onClick={() => handleSectionClick(section)}
-                      className="flex flex-1 items-center gap-2"
-                    >
-                      <section.icon className="h-4 w-4" />
-                      {section.title}
-                    </button>
-                    <button
-                      aria-label={`Toggle ${section.title}`} aria-expanded={expandedSections.includes(section.id)} onClick={(e) => {
-                        e.stopPropagation()
-                        toggleSection(section.id)
-                      }}
-                      className="p-0.5"
-                    >
-                      {expandedSections.includes(section.id) ? (
-                        <ChevronDown className="h-4 w-4" />
-                      ) : (
-                        <ChevronRight className="h-4 w-4" />
-                      )}
-                    </button>
-                  </div>
-                  {expandedSections.includes(section.id) && (
-                    <ul className="ml-6 mt-1 space-y-1 border-l border-border pl-4">
-                      {section.subsections.map((sub) => (
-                        <li key={sub.id}>
-                          <button
-                            onClick={() => handleSubsectionClick(section, sub)}
-                            className={cn(
-                              "w-full rounded px-3 py-1.5 text-left text-xs transition-colors",
-                              activeSubsection.id === sub.id
-                                ? "bg-accent/20 font-medium text-accent"
-                                : "text-muted-foreground hover:text-foreground"
-                            )}
-                          >
-                            {sub.title}
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          {/* Content area */}
-          <div className="min-w-0 lg:col-span-3">
-            <div className="rounded-xl border border-border bg-card p-5 sm:p-8 [overflow-wrap:anywhere]">
-              <div className="flex items-center gap-3">
-                <activeSection.icon className="h-6 w-6 text-accent" />
-                <h3 className="font-serif text-2xl font-bold">
-                  {activeSubsection.title}
-                </h3>
-              </div>
-              <div className="mt-6">
-                {activeSubsection.content}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
