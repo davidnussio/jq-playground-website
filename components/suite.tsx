@@ -31,11 +31,11 @@ export function Suite({
   children: ReactNode;
 }) {
   const [name, repo] =
-    page === "vscode" || page === "docs"
-      ? ["jq Playground", GITHUB_URL]
+    page === "jqtrace"
+      ? ["jqtrace", TRACE_URL]
       : page === "lazyjq"
         ? ["lazyjq", LAZY_URL]
-        : ["jqtrace", TRACE_URL];
+        : ["jq Playground", GITHUB_URL];
   const brand = (
     <Link className="brand" href="/">
       <svg aria-hidden="true">
