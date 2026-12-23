@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next'
-import { Analytics } from '@vercel/analytics/next'
 import { GoatCounter } from '@/components/goatcounter'
 import { SITE_NAME, SITE_URL } from '@/lib/site'
 import './globals.css'
@@ -77,7 +76,6 @@ export default function RootLayout({
     <html lang="en">
       <body className="font-sans antialiased">
         {children}
-        <Analytics />
         <GoatCounter />
       </body>
     </html>
